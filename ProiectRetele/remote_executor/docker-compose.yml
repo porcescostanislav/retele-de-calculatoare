@@ -1,0 +1,52 @@
+services:
+  server:
+    build:
+      context: .
+      dockerfile: ./docker/Dockerfile.server
+    container_name: retele_server
+    ports:
+      - "5555:5555"
+    networks:
+      - project_net
+
+  client1:
+    build:
+      context: .
+      dockerfile: ./docker/Dockerfile.client
+    container_name: retele_client1
+    stdin_open: true
+    tty: true
+    depends_on:
+      - server
+    networks:
+      - project_net
+    environment:
+      - SERVER_HOST=server
+    volumes:
+      - ./client/scripts_client1:/app/client/scripts
+      - ./input:/app/input
+      - ./output/client1:/app/output
+    command: bash -c "sleep 3 && python3 -m client.main"
+
+  client2:
+    build:
+      context: .
+      dockerfile: ./docker/Dockerfile.client
+    container_name: retele_client2
+    stdin_open: true
+    tty: true
+    depends_on:
+      - server
+    networks:
+      - project_net
+    environment:
+      - SERVER_HOST=server
+    volumes:
+      - ./client/scripts_client2:/app/client/scripts
+      - ./input:/app/input
+      - ./output/client2:/app/output
+    command: bash -c "sleep 3 && python3 -m client.main"
+
+networks:
+  project_net:
+    driver: bridge

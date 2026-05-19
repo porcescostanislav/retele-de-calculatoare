@@ -1,0 +1,11 @@
+FROM python:3.9-slim
+
+WORKDIR /app
+
+COPY client/ /app/client/
+COPY common/ /app/common/
+
+ENV PYTHONPATH="/"
+ENV PYTHONUNBUFFERED=1
+
+CMD ["python3", "-m", "client.main"]

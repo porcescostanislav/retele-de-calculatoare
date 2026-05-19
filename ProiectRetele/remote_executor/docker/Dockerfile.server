@@ -1,0 +1,15 @@
+FROM python:3.9-slim
+
+WORKDIR /app
+
+# Copiem folderele necesare
+COPY server/ /app/server/
+COPY common/ /app/common/
+
+# Setăm variabila de mediu pentru importuri
+ENV PYTHONPATH="/"
+ENV PYTHONUNBUFFERED=1
+
+EXPOSE 5555
+
+CMD ["python3", "-m", "server.main"]
